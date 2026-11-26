@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Next.js &amp; TypeScript Interview Flashcards — Interactive Lite Preview</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --raised: #f4f4f5;
+        --text: #171717;
+        --text-2: #525252;
+        --text-3: #737373;
+        --border: rgba(23, 23, 23, 0.08);
+        --border-strong: rgba(23, 23, 23, 0.16);
+        --accent: #1d4ed8;
+        --positive: #16a34a;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      :root[data-theme='dark'] {
+        --bg: #141415;
+        --surface: #19191b;
+        --raised: #232325;
+        --text: #ededed;
+        --text-2: #a1a1a6;
+        --text-3: #85858b;
+        --border: rgba(237, 237, 237, 0.08);
+        --border-strong: rgba(237, 237, 237, 0.16);
+        --accent: #3b82f6;
+        --positive: #4cc38a;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        padding: 28px 16px 64px;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+      .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+      .btn {
+        height: 36px; padding: 0 14px; border-radius: 8px;
+        border: 1px solid var(--border-strong); background: var(--surface);
+        color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer;
+        text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+        transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+      }
+      .btn:hover { background: var(--raised); }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--text); color: var(--bg); border-color: transparent; }
+      .btn-primary:hover { opacity: 0.9; background: var(--text); }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; }
+      pre {
+        margin-top: 14px; padding: 14px; border-radius: 8px; background: var(--raised);
+        border: 1px solid var(--border); overflow-x: auto; font-size: 12px; line-height: 1.5;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+      }
+      .pill {
+        display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px;
+        background: var(--raised); color: var(--text-2); border: 1px solid var(--border);
+      }
+      .bar-bg { height: 6px; background: var(--raised); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+      .bar-fill { height: 100%; background: var(--accent); transition: width 220ms var(--ease); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="header">
+        <div>
+          <h1 style="font-size:22px;font-weight:500;">Next.js &amp; TypeScript Interview Flashcards</h1>
+          <p style="font-size:13px;color:var(--text-2);margin-top:4px;">Interactive 8-card Lite sampler · Full 30+ card PDF &amp; package is $2</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" type="button" onclick="toggleTheme()" id="themeBtn">Dark mode</button>
+          <a class="btn btn-primary" href="https://jumpertheme.gumroad.com/l/nextjs-interview-flashcards" target="_blank" rel="noopener">Unlock 30+ Cards ($2)</a>
+        </div>
+      </header>
+
+      <div class="card" style="padding:16px 20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+          <span id="progressLabel">Card 1 of 8 · Mastered: 0</span>
+          <span class="mono" id="topicLabel" style="color:var(--text-3);">App Router</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="progressBar" style="width:12.5%;"></div></div>
+      </div>
+
+      <article class="card" id="flashcardBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="pill" id="cardCategory">Category</span>
+          <span class="mono" id="cardIndex" style="color:var(--text-3);">01 / 08</span>
+        </div>
+        <h2 id="cardQuestion" style="font-size:20px;font-weight:500;margin-top:16px;line-height:1.35;"></h2>
+
+        <div id="answerSection" style="display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+          <p id="cardAnswer" style="font-size:14px;color:var(--text-2);"></p>
+          <pre id="cardCode"></pre>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px;">
+          <div style="display:flex;gap:8px;">
+            <button class="btn" type="button" onclick="prevCard()">Previous</button>
+            <button class="btn btn-primary" type="button" onclick="toggleAnswer()" id="revealBtn">Show answer</button>
+            <button class="btn" type="button" onclick="nextCard()">Next</button>
+          </div>
+          <button class="btn" type="button" onclick="markMastered()" id="masterBtn" style="color:var(--positive);">Mark mastered</button>
+        </div>
+      </article>
+
+      <section class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h3 style="font-size:16px;font-weight:500;">Want the complete 30+ card Senior Interview Pack?</h3>
+          <p style="font-size:13px;color:var(--text-2);margin-top:4px;">Includes printable high-res PDF deck, TypeScript generics deep dives, RSC edge cases, and instant download for $2.</p>
+        </div>
+        <a class="btn btn-primary" href="https://jumpertheme.gumroad.com/l/nextjs-interview-flashcards" target="_blank" rel="noopener">Get Full 30+ Deck ($2)</a>
+      </section>
+    </div>
+
+    <script>
+      const CARDS = [
+        {
+          cat: 'App Router & RSC',
+          q: 'When you pass a Server Component as children into a Client Component, does the Server Component become a Client Component?',
+          a: 'No. Because React renders children in the parent Server Component tree before passing the serialized RSC payload as a prop, the child remains server-only and its imports never enter the client JS bundle.',
+          code: "// ServerParent.tsx\n<ClientModal>\n  <ServerHeavyTable /> {/* stays server-only */}\n</ClientModal>",
+        },
+        {
+          cat: 'TypeScript',
+          q: 'Why prefer discriminated unions over optional fields when modeling async UI state?',
+          a: 'Optional fields allow impossible states (e.g. loading: true AND error set). A discriminated union lets TypeScript exhaustively narrow exact fields per state.',
+          code: "type FetchState<T> =\n  | { status: 'loading' }\n  | { status: 'error'; message: string }\n  | { status: 'ready'; data: T };",
+        },
+        {
+          cat: 'Caching & Revalidation',
+          q: 'What is the practical difference between revalidatePath and revalidateTag in Next.js?',
+          a: 'revalidatePath invalidates cached route data tied to a URL path, whereas revalidateTag invalidates every fetch or unstable_cache entry tagged with a shared key across multiple pages.',
+          code: "await fetch(url, { next: { tags: ['invoices'] } });\n// In a Server Action:\nrevalidateTag('invoices');",
+        },
+        {
+          cat: 'Security',
+          q: 'Why must Server Actions always re-verify authentication and authorization inside the action itself?',
+          a: 'Every Server Action exposes a public HTTP POST endpoint. Hiding a button in the UI never protects the underlying endpoint from direct crafted requests.',
+          code: "'use server';\nexport async function deletePost(id: string) {\n  const user = await requireSession();\n  await db.post.deleteMany({ where: { id, authorId: user.id } });\n}",
+        },
+        {
+          cat: 'TypeScript',
+          q: 'What problem does the satisfies operator solve compared to a regular type annotation?',
+          a: 'satisfies validates that an expression matches a constraint while preserving the narrowest literal types for autocomplete and property inference.',
+          code: "const routes = {\n  home: '/',\n  billing: '/settings/billing',\n} satisfies Record<string, string>;\n// routes.home keeps literal type '/'",
+        },
+        {
+          cat: 'Rendering',
+          q: 'What causes React hydration mismatch warnings in Next.js, and what is the clean fix?',
+          a: 'Rendering non-deterministic values during SSR (like Date.now(), Math.random(), or window.innerWidth) produces different HTML on server vs first client pass. Defer browser-only reads into useEffect or pass deterministic server props.',
+          code: "const [mounted, setMounted] = useState(false);\nuseEffect(() => setMounted(true), []);\nif (!mounted) return null;",
+        },
+        {
+          cat: 'Performance',
+          q: 'How does React Suspense improve Time to First Byte and perceived speed on slow queries?',
+          a: 'Wrapping slow async Server Components in <Suspense> streams the fast shell immediately instead of blocking the entire document response until the slowest DB query resolves.',
+          code: "<Suspense fallback={<TableSkeleton />}>\n  <SlowRevenueTable />\n</Suspense>",
+        },
+        {
+          cat: 'TypeScript',
+          q: 'How do you write a compile-time exhaustive check in a switch statement?',
+          a: 'Assign the default branch parameter to never. If a new union member is added later without handling it, TypeScript immediately fails compilation.',
+          code: "function assertNever(x: never): never {\n  throw new Error('Unhandled case: ' + String(x));\n}",
+        },
+      ];
+
+      let idx = 0;
+      let shown = false;
+      const mastered = new Set();
+
+      function render() {
+        const c = CARDS[idx];
+        document.getElementById('cardCategory').textContent = c.cat;
+        document.getElementById('topicLabel').textContent = c.cat;
+        document.getElementById('cardIndex').textContent = String(idx + 1).padStart(2, '0') + ' / 08';
+        document.getElementById('cardQuestion').textContent = c.q;
+        document.getElementById('cardAnswer').textContent = c.a;
+        document.getElementById('cardCode').textContent = c.code;
+        document.getElementById('answerSection').style.display = shown ? 'block' : 'none';
+        document.getElementById('revealBtn').textContent = shown ? 'Hide answer' : 'Show answer';
+        document.getElementById('progressLabel').textContent = 'Card ' + (idx + 1) + ' of 8 · Mastered: ' + mastered.size;
+        document.getElementById('progressBar').style.width = ((idx + 1) / CARDS.length) * 100 + '%';
+        document.getElementById('masterBtn').textContent = mastered.has(idx) ? 'Mastered ✓' : 'Mark mastered';
+      }
+
+      function toggleAnswer() { shown = !shown; render(); }
+      function nextCard() { idx = (idx + 1) % CARDS.length; shown = false; render(); }
+      function prevCard() { idx = (idx - 1 + CARDS.length) % CARDS.length; shown = false; render(); }
+      function markMastered() {
+        if (mastered.has(idx)) mastered.delete(idx); else mastered.add(idx);
+        render();
+      }
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        document.getElementById('themeBtn').textContent = next === 'light' ? 'Dark mode' : 'Light mode';
+      }
+      render();
+    </script>
+  </body>
+</html>

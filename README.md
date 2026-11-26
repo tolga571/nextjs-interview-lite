@@ -1,0 +1,15 @@
+# Next.js & TypeScript Senior Interview Flashcards (Interactive Lite)
+
+**[Launch the 8-Card Interactive Quiz Demo](https://tolga571.github.io/nextjs-interview-lite/)** · **[Get All 30+ Cards PDF & ZIP ($2)](https://jumpertheme.gumroad.com/l/nextjs-interview-flashcards)**
+
+Free interactive 8-card study sampler covering:
+- React Server Components (`children` composition & client boundary)
+- TypeScript discriminated unions, `satisfies`, and exhaustive `never` checks
+- Next.js App Router caching (`revalidatePath` vs `revalidateTag`)
+- Server Actions authorization & Suspense streaming
+
+## Get the Full 30+ Card Deck ($2)
+
+Want the complete 30+ high-signal cards as a printable PDF deck and study package?
+
+👉 **[Download on Gumroad for $2](https://jumpertheme.gumroad.com/l/nextjs-interview-flashcards)**
