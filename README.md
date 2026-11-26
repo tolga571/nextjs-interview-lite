@@ -2,6 +2,8 @@
 
 **[Launch the 8-Card Interactive Quiz Demo](https://tolga571.github.io/nextjs-interview-lite/)** · **[Get All 30+ Cards PDF & ZIP ($2)](https://jumpertheme.gumroad.com/l/nextjs-interview-flashcards)**
 
+![Next.js & TypeScript Interview Pack Preview](assets/preview.png)
+
 Free interactive 8-card study sampler covering:
 - React Server Components (`children` composition & client boundary)
 - TypeScript discriminated unions, `satisfies`, and exhaustive `never` checks
